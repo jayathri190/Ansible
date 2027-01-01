@@ -1,8 +1,13 @@
+---
 - name : Installing Nginx
-  host : web
+  hosts : web
   become : true
   tasks :
   - name : Install Nginx
     ansible.builtin.package:
-      name : Nginx
+      name : nginx
       state : present
+  - name : Start the nginx service
+    ansible.builtin.service:
+      name : nginx
+      state : started    
