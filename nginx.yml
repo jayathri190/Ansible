@@ -10,4 +10,9 @@
   - name : Start the nginx service
     ansible.builtin.service:
       name : nginx
-      state : started    
+      state : started
+  - name : stop the nginx server
+    ansible.builtin.service:
+      name : nginx
+      state : absent      
+
